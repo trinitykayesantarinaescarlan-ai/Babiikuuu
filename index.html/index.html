@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>for my babi lovelove</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#ff6b81;
+      --accent-2:#ff9fb1;
+      --card-bg: rgba(255,255,255,0.95);
+    }
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:#fff0f5;
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+      z-index:1;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after  { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg) scale(1.2); opacity: 0; }
+    }
+
+    .center{
+      text-align:center;
+      padding:40px;
+      position:relative;
+      z-index:2;
+    }
+    .invite{
+      margin-top:20vh;
+    }
+    .invite h1{
+      color:var(--accent);
+      font-size:2rem;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      padding:14px 24px;
+      border:none;
+      border-radius:30px;
+      font-size:1rem;
+      cursor:pointer;
+      margin-top:20px;
+      box-shadow:0 6px 18px rgba(255,107,129,0.3);
+    }
+
+    .container{
+      max-width:800px;
+      margin:40px auto;
+      padding:20px;
+      display:none;
+      animation: fadeIn 1.5s forwards;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      text-align:center;
+    }
+    h2{color:var(--accent);}
+    .blue-heart{
+      font-size:5rem;
+      margin:20px 0;
+    }
+    .message{
+      background:#ffe6ee;
+      border-radius:12px;
+      padding:16px;
+      margin-top:14px;
+      text-align:left;
+      line-height:1.6;
+    }
+    .music-player{
+      margin-top:20px;
+    }
+    .lyrics {
+      background: #fdf0f5;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #333;
+      text-align: center;
+    }
+    #lyricLine {
+      font-weight: 500;
+      color: #ff4d6d;
+    }
+    .photo-grid {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .photo-grid img {
+      width: 100%;
+      border-radius: 12px;
+      border: 4px solid rgba(255,255,255,0.8);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(30px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- floating hearts -->
+  <div id="hearts"></div>
+
+  <!-- Invitation cover -->
+  <div class="center invite" id="invitePage">
+    <h1>💌 Hey Babi, I have something special for you</h1>
+    <p>Click below to open my letter 💕</p>
+    <button class="btn" onclick="openLetter()">Open My Letter</button>
+  </div>
+
+  <!-- Hidden Letter Content -->
+  <div class="container" id="letterPage">
+    <div class="card">
+      <!-- First thing he sees -->
+      <p><strong>🎶 Babi, please press play first before reading 💕</strong></p>
+
+      <!-- Blue heart -->
+      <div class="blue-heart">💙</div>
+
+      <h2>For My One and Only — Babi 💖</h2>
+
+      <div class="message">
+        <p>My dearest Babi,</p>
+        <p>Every single moment with you feels like a gentle ride through life. Whether we’re laughing loudly, being silly, or just quietly holding hands, I treasure every second. You make the world brighter, the days lighter, and my heart fuller than I ever thought it could be.</p>
+        <p>I love the way our rides turn into adventures, how even the simplest streets become magical because you’re beside me. With you, Babi, every turn feels safe, every stop feels warm, and every sunset feels like forever.</p>
+        <p>Thank you for being my comfort, my smile after a long day, and my favorite person to share my stories with. No matter how many roads we travel, my heart will always choose you—again and again.</p>
+        <p><strong>For more rides, more laughter, and countless sunsets together — I’ll always be here, your Babi. 💕</strong></p>
+      </div>
+
+      <!-- Photo Section (2 pics) -->
+      <div class="photo-grid">
+        <img src="c:\Users\Administrator\Downloads\17ae2cf4-82b7-4281-936c-26ce473338e7.jpg" alt="Us photo 1">
+        <img src="c:\Users\Administrator\Downloads\dedceb7f-7b5d-4215-b831-d3a0cf998857.jpg" alt="Us photo 2">
+      </div>
+
+      <!-- Music player -->
+      <div class="music-player">
+        <audio id="song" controls>
+          <source src="c:\Users\Administrator\Downloads\LANY - you! (official video).mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <!-- Lyrics -->
+      <div class="lyrics" id="lyricsBox">
+        <p id="lyricLine">🎵 Lyrics will appear here as the song plays...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // floating hearts generator
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=3+Math.random()*3+"s";
+      const colors=["#ff6b81","#ff9fb1","#ff4d6d","#ffccd5"];
+      heart.style.background=colors[Math.floor(Math.random()*colors.length)];
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(()=>heart.remove(),6000);
+    }
+    setInterval(createHeart,500);
+
+    // show letter when clicked
+    function openLetter(){
+      document.getElementById("invitePage").style.display="none";
+      document.getElementById("letterPage").style.display="block";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    // Lyrics sync
+    const lyrics = [
+      { time: 0, text: "(One, two) (One, two, three)" },
+      { time: 5, text: "Like water in the desert, impossible to find" },
+      { time: 12, text: "You found me when I was broken" },
+      { time: 17, text: "Put me back together, gave me life" },
+      { time: 24, text: "Like a flower in the concrete, so beautiful and rare" },
+      { time: 32, text: "You gave me hope when I was empty" },
+      { time: 38, text: "Walked me through the fire, you were there" },
+      { time: 45, text: "You're the sun to the moon, you're my ocean, painted blue" },
+      { time: 53, text: "You, I'm nothing without you (without you, without you)" },
+      { time: 63, text: "Like an angel in a nightmare, you opened up my eyes" },
+      { time: 71, text: "Looking in all the wrong places" },
+      { time: 76, text: "You're the one I needed this whole time" },
+      { time: 83, text: "You're the sun to the moon, you're my ocean, painted blue" },
+      { time: 91, text: "You, I'm nothing without you (without you, without you)" },
+      { time: 100, text: "You're the light in the dark, you're the arrow through my heart" },
+      { time: 108, text: "You, I'm nothing without you" },
+      { time: 115, text: "(Oh, oh) I'm nothing without you" },
+      { time: 122, text: "(Oh, oh) I'm nothing without you" },
+      { time: 128, text: "(Oh, oh) I'm nothing without you" },
+      { time: 135, text: "You, I'm nothing without you, I'm nothing without you" },
+      { time: 144, text: "I'm nothing without you, I'm nothing without you" },
+      { time: 152, text: "You're the air in my lungs, you're the veins to my blood" },
+      { time: 160, text: "Yeah, you, I'm nothing without you" },
+      { time: 167, text: "You're the sun to the moon, you're my ocean, painted blue" },
+      { time: 175, text: "You, I'm nothing without you (without you, without you)" },
+      { time: 185, text: "You're the light in the dark, you're the arrow through my heart" },
+      { time: 193, text: "You, I'm nothing without you" },
+      { time: 200, text: "(Oh, oh) I'm nothing without you" },
+      { time: 207, text: "(Oh, oh) I'm nothing without you" },
+      { time: 213, text: "(Oh, oh) I'm nothing without you" }
+    ];
+
+    const song = document.getElementById("song");
+    const lyricLine = document.getElementById("lyricLine");
+
+    song.addEventListener("timeupdate", () => {
+      const currentTime = song.currentTime;
+      for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (currentTime >= lyrics[i].time) {
+          lyricLine.textContent = lyrics[i].text;
+          break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
